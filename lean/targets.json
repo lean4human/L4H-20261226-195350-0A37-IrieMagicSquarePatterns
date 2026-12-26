@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df",
-      "source": {
-        "revision": "1db0eab23241b77d45653690ad6cf3ca13a9d613",
-        "path": "README.md",
-        "sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9",
-        "authors": [
-          "Tatsunori Irie"
-        ],
-        "locator": "Tatsunori Irie, MathOverflow question 519933, revision twelve, Conjecture, the definition, the order bound and the full list of four alternatives.",
-        "prior_credit": "Tatsunori Irie proposed the conjecture on MathOverflow on December 23, 2026. Andrej Bauer edited the title. Irie specified the definition of a normal magic square in revision twelve."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 3$ and every normal magic square of order $n$, does the following hold?\n\nAt least one line contains at least one of the following patterns.\n\n1. Two consecutive values $a,a+1$.\n2. Three values $a<b<c$ with $a+c=2b$.\n3. Three distinct values $a,b,c$ with $a+b=c$.\n4. Four pairwise distinct values $a,b,c,d$ with $a+b=c+d$.\n\nAll values in the chosen pattern must belong to that one line.",
@@ -35,7 +23,43 @@
           "title": "每个正规幻方是否都在同一条线上含有四种加法结构之一",
           "value": "判断对三阶及以上的每个阶数，等和条件是否一定迫使某条线上出现一种结构。只要找到一个每条线都避开四种结构的正规幻方，就能否定猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order three is included with no upper bound. A line of length three cannot witness the fourth choice. More than one pattern may occur. Consecutive refers to values, irrespective of position.",
+        "correspondence": {
+          "conclusion": "One row, column or main diagonal contains a consecutive pair, a three term progression, two distinct entries adding to a third, or two disjoint pairs of four distinct entries having equal sums.",
+          "correspondence": "Range, existence and injectivity give exactly one copy of each label. One common total is quantified before the choice of line for the sums. The conclusion takes one line before testing its range against the four alternatives. Sorting a progression puts its middle value at the midpoint. In the triple sum, positivity puts the sum above both addends and symmetry lets the smaller addend go first. The six inequalities make all four entries in the last alternative distinct.",
+          "definitions": "The order n and the entries are natural numbers. Both indices range over Fin n. A line lists entries as a function on that finite index set. Reversing the column index gives the other main diagonal. The range of a line is its set of values.",
+          "hypotheses": "A normal magic square of order $n$ is an $n\\times n$ array using each integer from $1$ to $n^2$ exactly once. A line is a whole row, a whole column or either main diagonal. All $2n+2$ lines must have the same sum. The positions chosen on a line need not be adjacent.",
+          "reviewer": "site-review-nNEFImfkEBQB8mxnwWjHgi8oUybnuHL14sqigrTgKfY",
+          "scope": "Order three is included with no upper bound. A line of length three cannot witness the fourth choice. More than one pattern may occur. Consecutive refers to values, irrespective of position.",
+          "source_statement": "For every integer $n\\ge 3$ and every normal magic square of order $n$, does the following hold?\n\nAt least one line contains at least one of the following patterns.\n\n1. Two consecutive values $a,a+1$.\n2. Three values $a<b<c$ with $a+c=2b$.\n3. Three distinct values $a,b,c$ with $a+b=c$.\n4. Four pairwise distinct values $a,b,c,d$ with $a+b=c+d$.\n\nAll values in the chosen pattern must belong to that one line."
+        },
+        "dependencies": "Natural numbers, finite indices and reversal, finite sums, set membership and function ranges.",
+        "domains": "The order n and the entries are natural numbers. Both indices range over Fin n. A line lists entries as a function on that finite index set. Reversing the column index gives the other main diagonal. The range of a line is its set of values.",
+        "evidence": {
+          "audit_sha256": "677b695fbba4f7c2cb060a33b06f2f0c9ccc2a71904af88f59d52fc6cef13fa3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbca187360b7d12c0c41478c0d284ab39dec07d4f7665bfe96563977967430c3"
+        },
+        "nonvacuity": "The order three square with rows eight one six, three five seven, and four nine two uses all nine labels. Each line sums to fifteen and the middle row contains a three term progression.",
+        "preparer": "site-publication-1db0eab23241b77d45653690ad6cf3ca13a9d613",
+        "reviewer": "site-review-nNEFImfkEBQB8mxnwWjHgi8oUybnuHL14sqigrTgKfY",
+        "source_sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9",
+        "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df"
+      },
+      "source": {
+        "authors": [
+          "Tatsunori Irie"
+        ],
+        "locator": "Tatsunori Irie, MathOverflow question 519933, revision twelve, Conjecture, the definition, the order bound and the full list of four alternatives.",
+        "path": "README.md",
+        "prior_credit": "Tatsunori Irie proposed the conjecture on MathOverflow on December 23, 2026. Andrej Bauer edited the title. Irie specified the definition of a normal magic square in revision twelve.",
+        "revision": "1db0eab23241b77d45653690ad6cf3ca13a9d613",
+        "sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9"
+      },
+      "state": "ready",
+      "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df"
     }
   }
 }
