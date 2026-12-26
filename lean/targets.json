@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-195350-0A37-IrieMagicSquarePatterns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df",
+      "source": {
+        "revision": "1db0eab23241b77d45653690ad6cf3ca13a9d613",
+        "path": "README.md",
+        "sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9",
+        "authors": [
+          "Tatsunori Irie"
+        ],
+        "locator": "Tatsunori Irie, MathOverflow question 519933, revision twelve, Conjecture, the definition, the order bound and the full list of four alternatives.",
+        "prior_credit": "Tatsunori Irie proposed the conjecture on MathOverflow on December 23, 2026. Andrej Bauer edited the title. Irie specified the definition of a normal magic square in revision twelve."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$ and every normal magic square of order $n$, does the following hold?\n\nAt least one line contains at least one of the following patterns.\n\n1. Two consecutive values $a,a+1$.\n2. Three values $a<b<c$ with $a+c=2b$.\n3. Three distinct values $a,b,c$ with $a+b=c$.\n4. Four pairwise distinct values $a,b,c,d$ with $a+b=c+d$.\n\nAll values in the chosen pattern must belong to that one line.",
+          "title": "Must every normal magic square contain one of four additive patterns on a single line?",
+          "value": "Decide whether the equal sums force a pattern on some line at every order from three onward. A single normal magic square avoiding all four patterns on every line would settle the question negatively."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$ 和每个 $n$ 阶正规幻方，以下结论是否总成立？\n\n至少有一条线含有以下四种结构中的至少一种。\n\n1. 两个连续整数 $a,a+1$。\n2. 三个成等差数列的数 $a<b<c$，满足 $a+c=2b$。\n3. 三个互异的数 $a,b,c$，满足 $a+b=c$。\n4. 四个两两互异的数 $a,b,c,d$，满足 $a+b=c+d$。\n\n所选结构中的数必须全在同一条线上。",
+          "title": "每个正规幻方是否都在同一条线上含有四种加法结构之一",
+          "value": "判断对三阶及以上的每个阶数，等和条件是否一定迫使某条线上出现一种结构。只要找到一个每条线都避开四种结构的正规幻方，就能否定猜想。"
+        }
+      }
+    }
+  }
 }
