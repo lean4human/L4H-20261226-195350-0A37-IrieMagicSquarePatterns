@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "order is at least 3",
+      "id": "order",
+      "lean_fragment": "3 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n×n array",
+      "id": "array",
+      "lean_fragment": "s : Fin n → Fin n → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of the integers 1, 2, ..., n²",
+      "id": "range",
+      "lean_fragment": "1 ≤ s i j ∧ s i j ≤ n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly once",
+      "id": "once",
+      "lean_fragment": "s i j = s k h → i = k ∧ j = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains each of the integers",
+      "id": "all",
+      "lean_fragment": "1 ≤ x → x ≤ n ^ 2 → ∃ i j, s i j = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every row",
+      "id": "rows",
+      "lean_fragment": "∃ i, l = s i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every column",
+      "id": "columns",
+      "lean_fragment": "∃ j, l = fun i => s i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both main diagonals",
+      "id": "diagonals",
+      "lean_fragment": "l = (fun i => s i i) ∨ l = (fun i => s i (Fin.rev i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have the same sum",
+      "id": "sum",
+      "lean_fragment": "∃ t : ℕ, ∀ l, irieLine s l → (∑ i, l i) = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for at least one row, column or main diagonal",
+      "id": "line",
+      "lean_fragment": "∃ l, irieLine s l ∧ iriePattern (Set.range l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two consecutive integers",
+      "id": "consecutive",
+      "lean_fragment": "∃ a ∈ L, a + 1 ∈ L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Three integers in arithmetic progression",
+      "id": "progression",
+      "lean_fragment": "a < b ∧ b < c ∧ a + c = 2 * b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Three distinct integers $a,b,c$ such that $a+b=c$",
+      "id": "triple",
+      "lean_fragment": "a < b ∧ b < c ∧ a + b = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Four distinct integers $a,b,c,d$ such that $a+b=c+d$",
+      "id": "quadruple",
+      "lean_fragment": "a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ a + b = c + d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1db0eab23241b77d45653690ad6cf3ca13a9d613",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether the equal sums force a pattern on some line at every order from three onward. A single normal magic square avoiding all four patterns on every line would settle the question negatively.",
+      "credit": "Tatsunori Irie proposed the conjecture on MathOverflow on December 23, 2026. Andrej Bauer edited the title. Irie specified the definition of a normal magic square in revision twelve.",
+      "motivation": "Irie can arrange one through sixteen so that every line avoids all four patterns, but the row sums differ. What changes when every line must have the same sum?",
+      "statement": "For every integer $n\\ge 3$ and every normal magic square of order $n$, does the following hold?\n\nAt least one line contains at least one of the following patterns.\n\n1. Two consecutive values $a,a+1$.\n2. Three values $a<b<c$ with $a+c=2b$.\n3. Three distinct values $a,b,c$ with $a+b=c$.\n4. Four pairwise distinct values $a,b,c,d$ with $a+b=c+d$.\n\nAll values in the chosen pattern must belong to that one line.",
+      "title": "Must every normal magic square contain one of four additive patterns on a single line?"
+    },
+    "zh": {
+      "contribution": "判断对三阶及以上的每个阶数，等和条件是否一定迫使某条线上出现一种结构。只要找到一个每条线都避开四种结构的正规幻方，就能否定猜想。",
+      "credit": "Tatsunori Irie 于 2026 年 12 月 23 日在 MathOverflow 提出这个猜想。Andrej Bauer 编辑了标题，Irie 在第十二版中补全了正规幻方的定义。",
+      "motivation": "Irie 把一到十六各用一次排成方阵，让每条线都避开四种结构，但各行的和不同。若每条线的和必须相等，会怎样？",
+      "statement": "对每个整数 $n\\ge 3$ 和每个 $n$ 阶正规幻方，以下结论是否总成立？\n\n至少有一条线含有以下四种结构中的至少一种。\n\n1. 两个连续整数 $a,a+1$。\n2. 三个成等差数列的数 $a<b<c$，满足 $a+c=2b$。\n3. 三个互异的数 $a,b,c$，满足 $a+b=c$。\n4. 四个两两互异的数 $a,b,c,d$，满足 $a+b=c+d$。\n\n所选结构中的数必须全在同一条线上。",
+      "title": "每个正规幻方是否都在同一条线上含有四种加法结构之一"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-195350-0A37-IrieMagicSquarePatterns",
+  "review_scope": {
+    "boundary_cases": "Order three is included with no upper bound. A line of length three cannot witness the fourth choice. More than one pattern may occur. Consecutive refers to values, irrespective of position.",
+    "correspondence": {
+      "conclusion": "One row, column or main diagonal contains a consecutive pair, a three term progression, two distinct entries adding to a third, or two disjoint pairs of four distinct entries having equal sums.",
+      "correspondence": "Range, existence and injectivity give exactly one copy of each label. One common total is quantified before the choice of line for the sums. The conclusion takes one line before testing its range against the four alternatives. Sorting a progression puts its middle value at the midpoint. In the triple sum, positivity puts the sum above both addends and symmetry lets the smaller addend go first. The six inequalities make all four entries in the last alternative distinct.",
+      "definitions": "The order n and the entries are natural numbers. Both indices range over Fin n. A line lists entries as a function on that finite index set. Reversing the column index gives the other main diagonal. The range of a line is its set of values.",
+      "hypotheses": "A normal magic square of order $n$ is an $n\\times n$ array using each integer from $1$ to $n^2$ exactly once. A line is a whole row, a whole column or either main diagonal. All $2n+2$ lines must have the same sum. The positions chosen on a line need not be adjacent.",
+      "reviewer": "site-review-nNEFImfkEBQB8mxnwWjHgi8oUybnuHL14sqigrTgKfY",
+      "scope": "Order three is included with no upper bound. A line of length three cannot witness the fourth choice. More than one pattern may occur. Consecutive refers to values, irrespective of position.",
+      "source_statement": "For every integer $n\\ge 3$ and every normal magic square of order $n$, does the following hold?\n\nAt least one line contains at least one of the following patterns.\n\n1. Two consecutive values $a,a+1$.\n2. Three values $a<b<c$ with $a+c=2b$.\n3. Three distinct values $a,b,c$ with $a+b=c$.\n4. Four pairwise distinct values $a,b,c,d$ with $a+b=c+d$.\n\nAll values in the chosen pattern must belong to that one line."
+    },
+    "dependencies": "Natural numbers, finite indices and reversal, finite sums, set membership and function ranges.",
+    "domains": "The order n and the entries are natural numbers. Both indices range over Fin n. A line lists entries as a function on that finite index set. Reversing the column index gives the other main diagonal. The range of a line is its set of values.",
+    "nonvacuity": "The order three square with rows eight one six, three five seven, and four nine two uses all nine labels. Each line sums to fifteen and the middle row contains a three term progression.",
+    "preparer": "site-publication-1db0eab23241b77d45653690ad6cf3ca13a9d613",
+    "reviewer": "site-review-nNEFImfkEBQB8mxnwWjHgi8oUybnuHL14sqigrTgKfY",
+    "source_sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9",
+    "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatsunori Irie"
+    ],
+    "locator": "Tatsunori Irie, MathOverflow question 519933, revision twelve, Conjecture, the definition, the order bound and the full list of four alternatives.",
+    "path": "README.md",
+    "prior_credit": "Tatsunori Irie proposed the conjecture on MathOverflow on December 23, 2026. Andrej Bauer edited the title. Irie specified the definition of a normal magic square in revision twelve.",
+    "revision": "1db0eab23241b77d45653690ad6cf3ca13a9d613",
+    "sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9"
+  },
+  "source_digest": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9",
+  "sources": {
+    "README.md": {
+      "sha256": "8341d208e8c10463206f6a563b51187195dcca6d5fed445f030e2e1de75751a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Set.Image\n\ndef irieLine {n : ℕ} (s : Fin n → Fin n → ℕ) (l : Fin n → ℕ) : Prop :=\n  (∃ i, l = s i) ∨ (∃ j, l = fun i => s i j) ∨\n  l = (fun i => s i i) ∨ l = (fun i => s i (Fin.rev i))\n\ndef irieNormal {n : ℕ} (s : Fin n → Fin n → ℕ) : Prop :=\n  (∀ i j, 1 ≤ s i j ∧ s i j ≤ n ^ 2) ∧\n  (∀ i j k h, s i j = s k h → i = k ∧ j = h) ∧\n  (∀ x : ℕ, 1 ≤ x → x ≤ n ^ 2 → ∃ i j, s i j = x) ∧\n  ∃ t : ℕ, ∀ l, irieLine s l → (∑ i, l i) = t\n\ndef iriePattern (L : Set ℕ) : Prop :=\n  (∃ a ∈ L, a + 1 ∈ L) ∨\n  (∃ a ∈ L, ∃ b ∈ L, ∃ c ∈ L, a < b ∧ b < c ∧ a + c = 2 * b) ∨\n  (∃ a ∈ L, ∃ b ∈ L, ∃ c ∈ L, a < b ∧ b < c ∧ a + b = c) ∨\n  (∃ a ∈ L, ∃ b ∈ L, ∃ c ∈ L, ∃ d ∈ L,\n    a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ a + b = c + d)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ s : Fin n → Fin n → ℕ, irieNormal s →\n    ∃ l, irieLine s l ∧ iriePattern (Set.range l)\n",
+    "state": "preparing",
+    "target_digest": "e3e7ddf3e64dcd930869986efa76c264bb4cc6e888cae4e200e4865b37d5d0df"
+  },
+  "target_id": "proposition"
+}
